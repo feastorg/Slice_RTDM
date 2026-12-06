@@ -1,10 +1,10 @@
-# slice.yaml: BREAD Slice manifest, schema 2.0 (bread-infra spec/slice/slice-manifest-spec.md)
-schema_version: '2.0'
+# slice.yaml: BREAD Slice manifest, schema 2.2 (bread-infra spec/slice/slice-manifest-spec.md)
+schema_version: '2.2'
 id: slice-rtdm
 name: RTD Temperature Measurement
 summary: RTD temperature measurement slice using MAX31865.
 category: sensing
-status: concept
+status: development
 hardware:
   hw_gen_current: 3
   interface: SI1
