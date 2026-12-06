@@ -4485,7 +4485,7 @@
 				)
 			)
 		)
-		(property "Value" "FerriteBead"
+		(property "Value" "0R"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "b66a9638-47b3-4811-af02-bd3303eade29")
@@ -4508,11 +4508,23 @@
 				)
 			)
 		)
-		(property "Description" "Ferrite bead"
+		(property "Description" "0R link from +3.3V to VDD; a ferrite bead can replace it if VDD noise is measured"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "13bca2c7-3d03-445d-bd0b-81ef8180c684")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC0805JR-070RL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ef28e687-7c14-4f5d-a50c-55faaeca7bbf")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5563,7 +5575,7 @@
 				)
 			)
 		)
-		(property "Value" "FerriteBead"
+		(property "Value" "0R"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "7d77a6b5-6c05-44c9-9071-be93707783d2")
@@ -5586,11 +5598,23 @@
 				)
 			)
 		)
-		(property "Description" "Ferrite bead"
+		(property "Description" "0R link from +3.3V to VDD; a ferrite bead can replace it if VDD noise is measured"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6288a2db-5aeb-4c48-acd9-3a41b400b85d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC0805JR-070RL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "36ddc5ce-cfc3-4c88-8716-750d059b3f0c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12780,7 +12804,7 @@
 				)
 			)
 		)
-		(property "Value" "FerriteBead"
+		(property "Value" "0R"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "255fb376-bdba-429e-9951-42fc2ce8477b")
@@ -12803,11 +12827,23 @@
 				)
 			)
 		)
-		(property "Description" "Ferrite bead"
+		(property "Description" "0R link from +3.3V to VDD; a ferrite bead can replace it if VDD noise is measured"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "95c59afe-3aa3-4489-a555-4470e0e9c855")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC0805JR-070RL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9a57d190-ce98-4655-840b-d4adfd8808a1")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12980,7 +13016,7 @@
 				)
 			)
 		)
-		(property "Value" "FerriteBead"
+		(property "Value" "0R"
 			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "ed815c0e-8a1f-4b04-90dd-b059cd79b877")
@@ -13003,11 +13039,23 @@
 				)
 			)
 		)
-		(property "Description" "Ferrite bead"
+		(property "Description" "0R link from +3.3V to VDD; a ferrite bead can replace it if VDD noise is measured"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6a7fad21-1445-4055-9e97-2845815ad9ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RC0805JR-070RL"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7283e019-fb19-4e47-be06-2bc3766f4a12")
 			(effects
 				(font
 					(size 1.27 1.27)
