@@ -5,7 +5,7 @@
 	(uuid "c2110829-1813-4cd2-95ae-994dcef6df22")
 	(paper "A4")
 	(title_block
-		(title "BREAD Slice / RTD Measurement / SLC_RTDM / MAX31865 channel")
+		(title "SLC_RTDM G3 r1")
 		(date "2026-12")
 		(rev "G3 r1")
 	)
