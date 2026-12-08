@@ -11548,7 +11548,7 @@
 		(path "/7a83a52c-92dd-4192-97c7-3f3526c24884")
 		(sheetname "/")
 		(sheetfile "BREAD_Slice.kicad_sch")
-		(attr smd)
+		(attr smd exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_text user "Heat Sink"
 			(at 0 -6.7 0)
@@ -16430,6 +16430,17 @@
 			(uuid "57ff9ee7-f9c0-44e0-acae-b9b0d52b852f")
 		)
 		(embedded_fonts no)
+		(model "${KMLIB_LOCAL}/3dmodels/IC_SMD.3dshapes/WS2812B-4020.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Jumper:SolderJumper-2_P1.3mm_Open_TrianglePad1.0x1.5mm"
 		(layer "F.Cu")
