@@ -707,5 +707,7 @@
       "MAX31865 RTD Sensor4"
     ]
   ],
-  "text_variables": {}
+  "text_variables": {
+    "SOURCE_STAMP": "UNSTAMPED"
+  }
 }
