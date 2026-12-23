@@ -37,7 +37,7 @@ gives the settings:
 | 3-wire | closed | open | open | open | bridge JUMP1, cut JUMP2 |
 | 2-wire | open | closed | closed | closed | bridge JUMP3 and JUMP4 |
 
-The reference resistors (Rref1-Rref4) are 430R for PT100. The reading is the
+The reference resistors (Rref1-Rref4) are 430R for PT100; fit 4.3k for PT1000. The reading is the
 ratio of RTD to Rref, so Rref's tolerance and drift go straight into it: fit a
 0.1 %, 25 ppm/C or better part.
 

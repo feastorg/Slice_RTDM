@@ -2368,6 +2368,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 124.46 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
+			(at 124.46 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b564d282-0aa8-4c07-896c-8624fc7fbde1")
 		)
@@ -2542,6 +2564,28 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 144.78 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 144.78 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
 			(at 144.78 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -2739,6 +2783,28 @@
 				)
 			)
 		)
+		(property "MPN" "CC0805KRX7R9BB104"
+			(at 167.64 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
+			(at 167.64 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f1e2938b-a1c7-403b-81aa-9301f6c0bdbf")
 		)
@@ -2789,7 +2855,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "430R / 4300R 0.1%"
+		(property "Value" "430R 0.1%"
 			(at 171.45 88.8999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2823,6 +2889,28 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 168.91 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AR05BTCW4300"
+			(at 168.91 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C318148"
 			(at 168.91 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -3206,7 +3294,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805JR-070RL"
+		(property "MPN" "0805W8F0000T5E"
+			(at 140.97 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17477"
 			(at 140.97 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -3301,6 +3400,28 @@
 			)
 		)
 		(property "Description" "RTD-to-Digital Converter, SSOP-20"
+			(at 134.62 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MAX31865AAP+T"
+			(at 134.62 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C779509"
 			(at 134.62 97.79 0)
 			(hide yes)
 			(show_name no)
