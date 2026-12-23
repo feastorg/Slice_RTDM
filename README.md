@@ -58,6 +58,8 @@ straight into it: fit a 0.1 %, 25 ppm/C or better part.
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice / RTD
   Measurement / SLC_RTDM / G3 r1 12-2026".
+- Assembly: solder D1 after the JLC panel's rails are off and the edge is
+  sanded; a break-off tab sits partly in front of it.
 - Tested: none recorded.
 - Known issues: none open.
 
