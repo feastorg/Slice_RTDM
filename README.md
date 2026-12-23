@@ -37,9 +37,10 @@ gives the settings:
 | 3-wire | closed | open | open | open | bridge JUMP1, cut JUMP2 |
 | 2-wire | open | closed | closed | closed | bridge JUMP3 and JUMP4 |
 
-The reference resistors (Rref1-Rref4) are 430R for PT100. The reading is the
-ratio of RTD to Rref, so Rref's tolerance and drift go straight into it: fit a
-0.1 %, 25 ppm/C or better part.
+The board is made for PT100: the reference resistors (Rref1-Rref4) are 430R and
+the input filter capacitors (Cl1-Cl4) are 100 nF. For PT1000, fit 4.3k and
+10 nF. The reading is the ratio of RTD to Rref, so Rref's tolerance and drift go
+straight into it: fit a 0.1 %, 25 ppm/C or better part.
 
 ## Nano pin map
 
@@ -57,6 +58,8 @@ ratio of RTD to Rref, so Rref's tolerance and drift go straight into it: fit a
 
 - Built: not yet built. The silkscreen title reads "BREAD Slice / RTD
   Measurement / SLC_RTDM / G3 r1 12-2026".
+- Assembly: solder D1 after the JLC panel's rails are off and the edge is
+  sanded; a break-off tab sits partly in front of it.
 - Tested: none recorded.
 - Known issues: none open.
 
