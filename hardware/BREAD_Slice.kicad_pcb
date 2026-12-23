@@ -3712,7 +3712,7 @@
 				)
 			)
 		)
-		(property "MPN" "AR05BTCW4300"
+		(property "MPN" "ERA6AEB431V"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3725,7 +3725,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318148"
+		(property "LCSC" "C473279"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8875,7 +8875,7 @@
 				)
 			)
 		)
-		(property "MPN" "AR05BTCW4300"
+		(property "MPN" "ERA6AEB431V"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8888,7 +8888,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318148"
+		(property "LCSC" "C473279"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16127,7 +16127,7 @@
 				)
 			)
 		)
-		(property "MPN" "AR05BTCW4300"
+		(property "MPN" "ERA6AEB431V"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16140,7 +16140,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318148"
+		(property "LCSC" "C473279"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17017,7 +17017,7 @@
 				)
 			)
 		)
-		(property "MPN" "AR05BTCW4300"
+		(property "MPN" "ERA6AEB431V"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17030,7 +17030,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318148"
+		(property "LCSC" "C473279"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
