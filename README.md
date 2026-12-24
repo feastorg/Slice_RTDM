@@ -29,8 +29,9 @@ The back silkscreen names every terminal. The front has no room beside the
 terminals: it marks each channel, with the order of its four wires at the
 top.
 
-The wiring mode is set with four solder jumpers per channel, JUMP1–JUMP4 (labelled on
-the silk beside channel 1): JP1–JP4 on channel 1, JP9–JP12 on channel 2,
+The wiring mode is set with four solder jumpers per channel, JUMP1–JUMP4. The
+silk numbers them 1 to 4 on every channel, with the three settings at the top
+of the board. They are JP1–JP4 on channel 1, JP9–JP12 on channel 2,
 JP5–JP8 on channel 3 and JP13–JP16 on channel 4. The channel sheet's note
 gives the settings:
 
@@ -56,6 +57,59 @@ the input filter capacitors (Cl1-Cl4) are 100 nF. For PT1000, fit 4.3k and
 10 nF. The reading is the ratio of RTD to Rref, so Rref's tolerance and drift go
 straight into it: fit a 0.1 %, 25 ppm/C or better part.
 
+### Accuracy
+
+With a PT100 at 100 °C, the board adds at most 0.8 °C before the sensor's own
+error. This is calculated from the data sheets, not measured:
+
+| Source | Worst case |
+| --- | --- |
+| Rref, 0.1 % | 0.37 °C |
+| Rref drift, 25 ppm/°C over 25 °C | 0.23 °C |
+| MAX31865, 5 LSB (offset, full scale and linearity) | 0.17 °C |
+| R10-R13, 43 ppm | 0.02 °C |
+
+The sensor also heats itself: VBIAS stays on, so a PT100 carries about 3.5 mA all
+the time, 1.4 mW at 0 °C and 1.7 mW at 100 °C. In still air that can add some
+tenths of a degree, depending on its housing.
+
+A calibration at one temperature removes most of the first. In 2-wire the leads
+add their own resistance: about 2.6 °C too high for each ohm, both leads
+counted. Use 3-wire or 4-wire for a long cable. With a PT1000 and 4.3k, R10-R13
+add 430 ppm, 0.16 °C at 100 °C: always the same share, so firmware can take it
+out by using 4298 Ω for Rref.
+
+### Broken sensor wires
+
+R10-R13 (10M) pull each RTDIN+ to the converter's BIAS pin, as the MAX31865
+data sheet advises (p. 21). Without them, a broken RTD+ wire leaves the input
+floating in 3-wire and 4-wire, and the reading can look normal.
+
+With them, the reading climbs to full scale. Cl and the 10M give 1 s, so a
+PT100 between 0 and 100 °C takes 1.1 to 1.6 s from the break, and one at
+−200 °C about 4 s (calculated). Firmware must:
+
+- set the High Fault Threshold registers (03h, 04h) at start: they power up at
+  FFFFh, full scale itself. E830h is 390 Ω, about 850 °C, and trips within
+  2.3 s at any temperature. Use less if the sensor's range is smaller.
+- keep VBIAS on all the time, and ignore readings for the first 3 s. If VBIAS
+  is switched on only for each reading, the 10M has no time to act.
+- test the fault bit (bit 0 of the RTD LSB register, 02h) on every reading, and
+  then bit D7 (RTD High) of the Fault Status register (07h). Treat it as a
+  broken sensor, not as a temperature. D7 also reports an open RTD. The fault
+  bits stay set until firmware writes 1 to bit 1 (Fault Status Clear) of the
+  configuration register.
+- not rely on the fault-detection cycle (D5 to D3) for this wire: the current
+  path is whole, so those tests pass.
+- run that cycle now and then for a broken FORCE+ wire (D5). R10-R13 do not
+  cover it: no current flows then, and the reading is undefined.
+
+### Isolation
+
+There is none. The four channels share the board's ground and the bus ground:
+use sensors whose element is insulated from the sheath. The converter's sensor
+inputs survive ±45 V. **Never connect a sensor that can touch mains.**
+
 ## Nano pin map
 
 | Pin | Net | Purpose |
@@ -78,6 +132,12 @@ straight into it: fit a 0.1 %, 25 ppm/C or better part.
 - Known issues: none open.
 
 ## Use
+
+**Do not plug USB into a Slice that sits in an unpowered Loaf.** USB feeds the
+Nano's +5V. From there current runs back through the buck (L1, then U1's
+internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
+the Loaf shares that bus, so one laptop port may try to power them all. Power
+the Loaf first, or take the Slice out.
 
 Firmware: none yet (`firmware/` is empty). Firmware for this board reads
 the e-stop (D2 on a Nano) with no internal pull-up, as
