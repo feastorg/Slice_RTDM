@@ -1,5 +1,5 @@
-# slice.yaml: BREAD Slice manifest, schema 2.2 (bread-infra spec/slice/slice-manifest-spec.md)
-schema_version: '2.2'
+# slice.yaml: BREAD Slice manifest, schema 2.3 (bread-infra spec/slice/slice-manifest-spec.md)
+schema_version: '2.3'
 id: slice-rtdm
 name: RTD Temperature Measurement
 summary: RTD temperature measurement slice using MAX31865.
@@ -17,6 +17,15 @@ hardware:
   mcu:
     form_factor: nano
   core: v1
+  heights:
+    J2: 8.6
+    J3: 8.6
+    J4: 8.6
+    J5: 8.6
+    J6: 8.6
+    J7: 8.6
+    J8: 8.6
+    J9: 8.6
 interfaces:
   host:
     address_default: null
