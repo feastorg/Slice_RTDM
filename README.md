@@ -27,8 +27,9 @@ Each channel has two 2-way screw terminals (3.5 mm) on the right-hand
 
 The back silkscreen names every terminal. The front has no room beside the
 terminals: it marks each channel, with the order of its four wires at the
-top. The wiring
-mode is set with four solder jumpers per channel, JUMP1–JUMP4 (labelled on
+top.
+
+The wiring mode is set with four solder jumpers per channel, JUMP1–JUMP4 (labelled on
 the silk beside channel 1): JP1–JP4 on channel 1, JP9–JP12 on channel 2,
 JP5–JP8 on channel 3 and JP13–JP16 on channel 4. The channel sheet's note
 gives the settings:
@@ -36,8 +37,19 @@ gives the settings:
 | Mode | JUMP1 | JUMP2 | JUMP3 | JUMP4 | Change from the board as made |
 | --- | --- | --- | --- | --- | --- |
 | 4-wire (default) | open | closed | open | open | none |
-| 3-wire | closed | open | open | open | bridge JUMP1, cut JUMP2 |
+| 3-wire | closed | open | open | closed | bridge JUMP1 and JUMP4, cut JUMP2 |
 | 2-wire | open | closed | closed | closed | bridge JUMP3 and JUMP4 |
+
+| Mode | Sensor wires |
+| --- | --- |
+| 4-wire | one on each terminal: a pair from one end of the RTD on FORCE+ and RTD+, the other pair on FORCE− and RTD− |
+| 3-wire | the matching pair (same end of the RTD) on FORCE+ and RTD+, the single wire on RTD− or FORCE− |
+| 2-wire | one on FORCE+ or RTD+, the other on RTD− or FORCE− |
+
+JUMP4 joins RTD− to FORCE−, which 3-wire and 2-wire need (MAX31865 data sheet,
+p. 24). For 3-wire, cut JUMP2 before power-up: with JUMP1 bridged it would short
+FORCE+ to GND. Firmware must also set the converter's 3-wire bit (configuration
+register, D4), and clear it for 2-wire and 4-wire.
 
 The board is made for PT100: the reference resistors (Rref1-Rref4) are 430R and
 the input filter capacitors (Cl1-Cl4) are 100 nF. For PT1000, fit 4.3k and
