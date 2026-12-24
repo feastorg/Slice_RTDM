@@ -1308,7 +1308,7 @@
 		)
 		(uuid "459650dc-2b51-44f4-803c-d98af405a9df")
 	)
-	(text "4 wire: \n	- config: JUMP1 OPEN, JUMP2 CLOSED, JUMP3 OPEN, JUMP4 OPEN\n	- changes from prod: none (default)\n3 wire: \n	- config: JUMP1 CLOSED, JUMP2 OPEN, JUMP3 OPEN, JUMP4 OPEN\n	- changes from prod: solder short JUMP1 closed and cut JUMP2\n2 wire: \n	- config: JUMP1 OPEN, JUMP2 CLOSED, JUMP3 CLOSED, JUMP4 CLOSED\n	- changes from prod: solder short JUMP3 & JUMP4 closed\n"
+	(text "4 wire: \n	- config: JUMP1 OPEN, JUMP2 CLOSED, JUMP3 OPEN, JUMP4 OPEN\n	- changes from prod: none (default)\n3 wire: \n	- config: JUMP1 CLOSED, JUMP2 OPEN, JUMP3 OPEN, JUMP4 CLOSED\n	- changes from prod: solder short JUMP1 & JUMP4 closed and cut JUMP2\n2 wire: \n	- config: JUMP1 OPEN, JUMP2 CLOSED, JUMP3 CLOSED, JUMP4 CLOSED\n	- changes from prod: solder short JUMP3 & JUMP4 closed\n"
 		(exclude_from_sim no)
 		(at 151.638 137.668 0)
 		(effects

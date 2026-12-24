@@ -16,17 +16,20 @@ Each channel has two 2-way screw terminals (3.5 mm) on the right-hand
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J9 | — | channel 4: pin 1 RTD−, pin 2 FORCE− |
-| J8 | — | channel 4: pin 1 FORCE+, pin 2 RTD+ |
-| J7 | — | channel 3: pin 1 RTD−, pin 2 FORCE− |
-| J6 | — | channel 3: pin 1 FORCE+, pin 2 RTD+ |
-| J5 | — | channel 2: pin 1 RTD−, pin 2 FORCE− |
-| J4 | — | channel 2: pin 1 FORCE+, pin 2 RTD+ |
-| J3 | — | channel 1: pin 1 RTD−, pin 2 FORCE− |
-| J2 | — | channel 1: pin 1 FORCE+, pin 2 RTD+ |
+| J9 | CH4: RTD- / FORCE- | channel 4: pin 1 RTD−, pin 2 FORCE− |
+| J8 | CH4: FORCE+ / RTD+ | channel 4: pin 1 FORCE+, pin 2 RTD+ |
+| J7 | CH3: RTD- / FORCE- | channel 3: pin 1 RTD−, pin 2 FORCE− |
+| J6 | CH3: FORCE+ / RTD+ | channel 3: pin 1 FORCE+, pin 2 RTD+ |
+| J5 | CH2: RTD- / FORCE- | channel 2: pin 1 RTD−, pin 2 FORCE− |
+| J4 | CH2: FORCE+ / RTD+ | channel 2: pin 1 FORCE+, pin 2 RTD+ |
+| J3 | CH1: RTD- / FORCE- | channel 1: pin 1 RTD−, pin 2 FORCE− |
+| J2 | CH1: FORCE+ / RTD+ | channel 1: pin 1 FORCE+, pin 2 RTD+ |
 
-The terminals carry no labels of their own on the silkscreen. The wiring
-mode is set with four solder jumpers per channel, JUMP1–JUMP4 (labelled on
+The back silkscreen names every terminal. The front has no room beside the
+terminals: it marks each channel, with the order of its four wires at the
+top.
+
+The wiring mode is set with four solder jumpers per channel, JUMP1–JUMP4 (labelled on
 the silk beside channel 1): JP1–JP4 on channel 1, JP9–JP12 on channel 2,
 JP5–JP8 on channel 3 and JP13–JP16 on channel 4. The channel sheet's note
 gives the settings:
@@ -34,8 +37,19 @@ gives the settings:
 | Mode | JUMP1 | JUMP2 | JUMP3 | JUMP4 | Change from the board as made |
 | --- | --- | --- | --- | --- | --- |
 | 4-wire (default) | open | closed | open | open | none |
-| 3-wire | closed | open | open | open | bridge JUMP1, cut JUMP2 |
+| 3-wire | closed | open | open | closed | bridge JUMP1 and JUMP4, cut JUMP2 |
 | 2-wire | open | closed | closed | closed | bridge JUMP3 and JUMP4 |
+
+| Mode | Sensor wires |
+| --- | --- |
+| 4-wire | one on each terminal: a pair from one end of the RTD on FORCE+ and RTD+, the other pair on FORCE− and RTD− |
+| 3-wire | the matching pair (same end of the RTD) on FORCE+ and RTD+, the single wire on RTD− or FORCE− |
+| 2-wire | one on FORCE+ or RTD+, the other on RTD− or FORCE− |
+
+JUMP4 joins RTD− to FORCE−, which 3-wire and 2-wire need (MAX31865 data sheet,
+p. 24). For 3-wire, cut JUMP2 before power-up: with JUMP1 bridged it would short
+FORCE+ to GND. Firmware must also set the converter's 3-wire bit (configuration
+register, D4), and clear it for 2-wire and 4-wire.
 
 The board is made for PT100: the reference resistors (Rref1-Rref4) are 430R and
 the input filter capacitors (Cl1-Cl4) are 100 nF. For PT1000, fit 4.3k and
