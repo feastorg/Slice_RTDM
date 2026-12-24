@@ -47,6 +47,10 @@ gives the settings:
 | 3-wire | the matching pair (same end of the RTD) on FORCE+ and RTD+, the single wire on RTD− or FORCE− |
 | 2-wire | one on FORCE+ or RTD+, the other on RTD− or FORCE− |
 
+**The board as made reads 4-wire sensors only. A 3-wire sensor needs JUMP1 and JUMP4 closed and
+JUMP2 cut on its channel, a 2-wire sensor JUMP3 and JUMP4 closed.** Without that the reading means
+nothing: near zero, or undefined with a fault only in a fault-detection cycle.
+
 JUMP4 joins RTD− to FORCE−, which 3-wire and 2-wire need (MAX31865 data sheet,
 p. 24). For 3-wire, cut JUMP2 before power-up: with JUMP1 bridged it would short
 FORCE+ to GND. Firmware must also set the converter's 3-wire bit (configuration
@@ -60,7 +64,7 @@ straight into it: fit a 0.1 %, 25 ppm/C or better part.
 ### Accuracy
 
 With a PT100 at 100 °C, the board adds at most 0.8 °C before the sensor's own
-error. This is calculated from the data sheets, not measured:
+error, and noise on top. This is calculated from the data sheets, not measured:
 
 | Source | Worst case |
 | --- | --- |
@@ -68,12 +72,17 @@ error. This is calculated from the data sheets, not measured:
 | Rref drift, 25 ppm/°C over 25 °C | 0.23 °C |
 | MAX31865, 5 LSB (offset, full scale and linearity) | 0.17 °C |
 | R10-R13, 43 ppm | 0.02 °C |
+| R14-R17, with 50 Ω in each lead | 0.01 °C |
+| Noise on a single reading, 3 sigma | ±0.34 °C, not in the 0.8 °C |
+
+The converter's noise is 150 µV RMS (data sheet, p. 3), 0.11 °C RMS here. **Average 16 readings:** that
+leaves 0.03 °C RMS.
 
 The sensor also heats itself: VBIAS stays on, so a PT100 carries about 3.5 mA all
 the time, 1.4 mW at 0 °C and 1.7 mW at 100 °C. In still air that can add some
 tenths of a degree, depending on its housing.
 
-A calibration at one temperature removes most of the first. In 2-wire the leads
+A calibration at one temperature removes most of the first row. In 2-wire the leads
 add their own resistance: about 2.6 °C too high for each ohm, both leads
 counted. Use 3-wire or 4-wire for a long cable. With a PT1000 and 4.3k, R10-R13
 add 430 ppm, 0.16 °C at 100 °C: always the same share, so firmware can take it
@@ -81,28 +90,40 @@ out by using 4298 Ω for Rref.
 
 ### Broken sensor wires
 
-R10-R13 (10M) pull each RTDIN+ to the converter's BIAS pin, as the MAX31865
-data sheet advises (p. 21). Without them, a broken RTD+ wire leaves the input
-floating in 3-wire and 4-wire, and the reading can look normal.
+Two 10M resistors per channel pull the converter's sense inputs to its BIAS pin: R10-R13 at RTDIN+,
+as the MAX31865 data sheet advises (p. 21), and R14-R17 at RTDIN−. Without them a broken RTD+ or RTD−
+wire leaves the input floating, and the reading can look normal.
 
-With them, the reading climbs to full scale. Cl and the 10M give 1 s, so a
-PT100 between 0 and 100 °C takes 1.1 to 1.6 s from the break, and one at
-−200 °C about 4 s (calculated). Firmware must:
+| Broken wire | Where | What the converter shows |
+| --- | --- | --- |
+| RTD+ | 3-wire, 4-wire | climbs to full scale: D7 within 2.7 s |
+| RTD− | 4-wire | falls to zero: D6 within 0.7 s |
+| FORCE+ or FORCE−, or the single wire of a 3-wire or 2-wire sensor | all | no current flows and the reading is undefined: D5, only in a fault-detection cycle |
+
+The times are calculated for a PT100 from −200 °C to 850 °C, with the thresholds below and up to 14 nA of
+input leakage of either sign, the data sheet's limit at 100 °C. Firmware must:
 
 - set the High Fault Threshold registers (03h, 04h) at start: they power up at
-  FFFFh, full scale itself. E830h is 390 Ω, about 850 °C, and trips within
-  2.3 s at any temperature. Use less if the sensor's range is smaller.
+  FFFFh, full scale itself. E830h is 390 Ω, about 850 °C. Set it just above the sensor's own
+  range: on a humid board an open RTD+ can stop short of 390 Ω.
+- set the Low Fault Threshold registers (05h, 06h) too: they power up at 0000h, which trips only
+  at code 0, so leakage can hide it. 05F4h is 10 Ω, below a PT100 at −200 °C (18.5 Ω). Set it just
+  under the sensor's own range: with both RTD wires open the reading can stop just above 10 Ω.
 - keep VBIAS on all the time, and ignore readings for the first 3 s. If VBIAS
   is switched on only for each reading, the 10M has no time to act.
 - test the fault bit (bit 0 of the RTD LSB register, 02h) on every reading, and
-  then bit D7 (RTD High) of the Fault Status register (07h). Treat it as a
-  broken sensor, not as a temperature. D7 also reports an open RTD. The fault
+  then bits D7 (RTD High) and D6 (RTD Low) of the Fault Status register (07h). Treat either as a
+  broken sensor, not as a temperature. D7 also reports an open RTD, D6 a shorted one. The fault
   bits stay set until firmware writes 1 to bit 1 (Fault Status Clear) of the
   configuration register.
-- not rely on the fault-detection cycle (D5 to D3) for this wire: the current
-  path is whole, so those tests pass.
-- run that cycle now and then for a broken FORCE+ wire (D5). R10-R13 do not
-  cover it: no current flows then, and the reading is undefined.
+- run a fault-detection cycle about once a second, and test D5: only it finds a broken FORCE wire. It
+  does not find a broken RTD wire, because the current path is whole then. **The cycle ends auto
+  conversion.** Set it again, with the 3-wire and filter bits, wait 5 time constants plus 1 ms and one
+  conversion (66 ms at 50 Hz), and use only readings after that. Otherwise the last value stays, with
+  no fault.
+- read back the Configuration register (00h) and the four threshold registers (03h to 06h) about once a
+  second, and set the converter up again if one differs. If only the 3.3 V rail dips under about 2.3 V,
+  a converter loses its setup while the Nano runs on: VBIAS is off and no threshold trips.
 
 ### Isolation
 

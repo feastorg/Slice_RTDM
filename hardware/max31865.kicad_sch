@@ -1297,6 +1297,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Open wires: R10 takes an open RTD+ to full scale, R14 an open RTD-\nto zero (R11-R13 and R15-R17 on channels 2-4). Set both fault\nthresholds: 03h/04h E830h, 05h/06h 05F4h. An open FORCE wire\nshows only in the fault-detection cycle (D5)."
+		(exclude_from_sim no)
+		(at 213.36 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "051e0097-e55e-53fb-846f-ad2a073ed770")
+	)
 	(text "FB1: 0R link. The MAX31865 datasheet asks only for\n0.1 uF at VDD and DVDD; fit a ferrite bead here only\nif VDD noise is measured."
 		(exclude_from_sim no)
 		(at 156.972 53.594 0)
@@ -2352,6 +2363,174 @@
 			(justify right)
 		)
 		(uuid "e0804f8e-65a1-4ee1-93a0-2f495320449b")
+	)
+	(junction
+		(at 226.06 82.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b93c2680-f5fe-5f9f-aa94-e89d4b8b4621")
+	)
+	(junction
+		(at 194.31 114.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bc35a613-c706-5fb7-8de4-a4920912cdbd")
+	)
+	(wire
+		(pts
+			(xy 226.06 82.55) (xy 238.76 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b949c1a-979b-5da7-afe2-2da6ca118bff")
+	)
+	(wire
+		(pts
+			(xy 238.76 82.55) (xy 238.76 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c760459c-83f3-586c-aee6-09b4ae37a39e")
+	)
+	(wire
+		(pts
+			(xy 238.76 96.52) (xy 238.76 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b88d77e-88c1-5d89-ad13-be08cc96f54b")
+	)
+	(wire
+		(pts
+			(xy 238.76 114.3) (xy 194.31 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5bdda11-7812-5bf0-bb14-71b0dc05dc61")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 238.76 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "10e36330-c016-5cce-8bb2-ca6b7ce4ce77")
+		(property "Reference" "R14"
+			(at 241.3 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10M 1%"
+			(at 241.3 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 236.982 92.71 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 238.76 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Pulls RTDIN- to BIAS, so an open RTD- wire reads zero"
+			(at 238.76 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0710ML"
+			(at 238.76 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C114525"
+			(at 238.76 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9c3ed244-dcd9-5605-94fd-9b8c1ddfad3f")
+		)
+		(pin "2"
+			(uuid "cf1dc672-1cdb-573e-b311-af78fa3384c0")
+		)
+		(instances
+			(project "BREAD_Slice"
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/8d443f08-44e3-4cb8-98b2-f920fc9e6b8c"
+					(reference "R14")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/91f3c1da-7e16-4cfd-984a-eae65aa817f4"
+					(reference "R17")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/c1e0fb7d-e3e2-40a1-99cb-0ef960c71346"
+					(reference "R15")
+					(unit 1)
+				)
+				(path "/66043bca-a260-4915-9fce-8a51d324c687/fab02d98-7a25-457b-aaf2-ee11c9a5ed50"
+					(reference "R16")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
