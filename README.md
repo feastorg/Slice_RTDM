@@ -69,6 +69,10 @@ error. This is calculated from the data sheets, not measured:
 | MAX31865, 5 LSB (offset, full scale and linearity) | 0.17 °C |
 | R10-R13, 43 ppm | 0.02 °C |
 
+The sensor also heats itself: VBIAS stays on, so a PT100 carries about 3.5 mA all
+the time, 1.4 mW at 0 °C and 1.7 mW at 100 °C. In still air that can add some
+tenths of a degree, depending on its housing.
+
 A calibration at one temperature removes most of the first. In 2-wire the leads
 add their own resistance: about 2.6 °C too high for each ohm, both leads
 counted. Use 3-wire or 4-wire for a long cable. With a PT1000 and 4.3k, R10-R13
@@ -92,9 +96,13 @@ PT100 between 0 and 100 °C takes 1.1 to 1.6 s from the break, and one at
   is switched on only for each reading, the 10M has no time to act.
 - test the fault bit (bit 0 of the RTD LSB register, 02h) on every reading, and
   then bit D7 (RTD High) of the Fault Status register (07h). Treat it as a
-  broken sensor, not as a temperature. D7 also reports an open RTD.
+  broken sensor, not as a temperature. D7 also reports an open RTD. The fault
+  bits stay set until firmware writes 1 to bit 1 (Fault Status Clear) of the
+  configuration register.
 - not rely on the fault-detection cycle (D5 to D3) for this wire: the current
   path is whole, so those tests pass.
+- run that cycle now and then for a broken FORCE+ wire (D5). R10-R13 do not
+  cover it: no current flows then, and the reading is undefined.
 
 ### Isolation
 
