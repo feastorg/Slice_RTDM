@@ -135,7 +135,7 @@ inputs survive ±45 V. **Never connect a sensor that can touch mains.**
 
 | Pin | Net | Purpose |
 | --- | --- | --- |
-| D2 | ESTOP | E-stop input, LOW = stop (bus pin 6, through 1k, 100k to GND) |
+| D2 | ESTOP | E-stop input, LOW = stop, through the buffer U9 |
 | D3, D4 | INT, SYNC | bus INT, SYNC |
 | D5 | LED | status LED (WS2812B-4020) |
 | D7, D8, D9, D10 | CS4, CS3, CS2, CS1 | converter chip selects |
@@ -149,21 +149,26 @@ inputs survive ±45 V. **Never connect a sensor that can touch mains.**
   Measurement / SLC_RTDM / G3 r1 12-2026".
 - Assembly: solder D1 after the JLC panel's rails are off and the edge is
   sanded; a break-off tab sits partly in front of it.
+- Hand parts: A1 (Arduino A000005), D1, J1 (Sullins PPTC101LGBN-RC) and J2-J9 (4UCON 19963),
+  all on the front.
 - Tested: none recorded.
 - Known issues: none open.
 
 ## Use
 
-**Do not plug USB into a Slice that sits in an unpowered Loaf.** USB feeds the
-Nano's +5V. From there current runs back through the buck (L1, then U1's
-internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
-the Loaf shares that bus, so one laptop port may try to power them all. Power
-the Loaf first, or take the Slice out.
+The 5 V buck starts at about 7.6 V on the bus (8.1 V at most) and stops at about 6.7 V (7.4 V at
+most), so it stays off while only USB feeds the Slice. USB still puts about 4 V on the bus of an
+unpowered Loaf: do not plug USB into a Slice there. Unplug it before you switch the Loaf off: other
+Slices may lack this protection.
 
-Firmware: none yet (`firmware/` is empty). Firmware for this board reads
-the e-stop (D2 on a Nano) with no internal pull-up, as
-[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
-requires of a G3 board. Bus pin 6 is pulled to ground on the slice, so an
+Firmware: none yet (`firmware/` is empty).
+
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: U9 keeps
+such a sketch from holding the other Slices at run, but this Slice would no longer see a stop.
+Do not run example sketches that use pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
+
+Bus pin 6 is pulled to ground on the slice, so an
 open or unplugged line reads LOW, which is stop.
 
 ### Logic levels and supplies
