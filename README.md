@@ -160,10 +160,14 @@ internal switch) onto the +12V bus, at about 4 V by calculation. Every Slice in
 the Loaf shares that bus, so one laptop port may try to power them all. Power
 the Loaf first, or take the Slice out.
 
-Firmware: none yet (`firmware/` is empty). Firmware for this board reads
-the e-stop (D2 on a Nano) with no internal pull-up, as
-[Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input)
-requires of a G3 board. Bus pin 6 is pulled to ground on the slice, so an
+Firmware: none yet (`firmware/` is empty).
+
+**D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: one
+Slice that drives it high keeps every Slice running. Do not run example sketches that use
+pins 2 to 5: D3, D4 and D5 are INT, SYNC and the status LED.
+([Slice firmware](https://github.com/feastorg/bread-infra/blob/main/spec/slice/firmware.md#e-stop-input))
+
+Bus pin 6 is pulled to ground on the slice, so an
 open or unplugged line reads LOW, which is stop.
 
 ### Logic levels and supplies
