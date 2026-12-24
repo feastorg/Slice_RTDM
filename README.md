@@ -16,16 +16,18 @@ Each channel has two 2-way screw terminals (3.5 mm) on the right-hand
 
 | Ref | Label on the board | What it carries |
 | --- | --- | --- |
-| J9 | — | channel 4: pin 1 RTD−, pin 2 FORCE− |
-| J8 | — | channel 4: pin 1 FORCE+, pin 2 RTD+ |
-| J7 | — | channel 3: pin 1 RTD−, pin 2 FORCE− |
-| J6 | — | channel 3: pin 1 FORCE+, pin 2 RTD+ |
-| J5 | — | channel 2: pin 1 RTD−, pin 2 FORCE− |
-| J4 | — | channel 2: pin 1 FORCE+, pin 2 RTD+ |
-| J3 | — | channel 1: pin 1 RTD−, pin 2 FORCE− |
-| J2 | — | channel 1: pin 1 FORCE+, pin 2 RTD+ |
+| J9 | CH4: RTD- / FORCE- | channel 4: pin 1 RTD−, pin 2 FORCE− |
+| J8 | CH4: FORCE+ / RTD+ | channel 4: pin 1 FORCE+, pin 2 RTD+ |
+| J7 | CH3: RTD- / FORCE- | channel 3: pin 1 RTD−, pin 2 FORCE− |
+| J6 | CH3: FORCE+ / RTD+ | channel 3: pin 1 FORCE+, pin 2 RTD+ |
+| J5 | CH2: RTD- / FORCE- | channel 2: pin 1 RTD−, pin 2 FORCE− |
+| J4 | CH2: FORCE+ / RTD+ | channel 2: pin 1 FORCE+, pin 2 RTD+ |
+| J3 | CH1: RTD- / FORCE- | channel 1: pin 1 RTD−, pin 2 FORCE− |
+| J2 | CH1: FORCE+ / RTD+ | channel 1: pin 1 FORCE+, pin 2 RTD+ |
 
-The terminals carry no labels of their own on the silkscreen. The wiring
+The back silkscreen names every terminal. The front has no room beside the
+terminals: it marks each channel, with the order of its four wires at the
+top. The wiring
 mode is set with four solder jumpers per channel, JUMP1–JUMP4 (labelled on
 the silk beside channel 1): JP1–JP4 on channel 1, JP9–JP12 on channel 2,
 JP5–JP8 on channel 3 and JP13–JP16 on channel 4. The channel sheet's note
