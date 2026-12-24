@@ -48,8 +48,8 @@ gives the settings:
 | 2-wire | one on FORCE+ or RTD+, the other on RTD− or FORCE− |
 
 **The board as made reads 4-wire sensors only. A 3-wire sensor needs JUMP1 and JUMP4 closed and
-JUMP2 cut on its channel, a 2-wire sensor JUMP3 and JUMP4 closed.** Without that the reading is zero
-or a fault, not a temperature.
+JUMP2 cut on its channel, a 2-wire sensor JUMP3 and JUMP4 closed.** Without that the reading means
+nothing: near zero, or undefined with a fault only in a fault-detection cycle.
 
 JUMP4 joins RTD− to FORCE−, which 3-wire and 2-wire need (MAX31865 data sheet,
 p. 24). For 3-wire, cut JUMP2 before power-up: with JUMP1 bridged it would short
@@ -104,9 +104,11 @@ The times are calculated for a PT100 from −200 °C to 850 °C, with the thresh
 input leakage of either sign, the data sheet's limit at 100 °C. Firmware must:
 
 - set the High Fault Threshold registers (03h, 04h) at start: they power up at
-  FFFFh, full scale itself. E830h is 390 Ω, about 850 °C. Use less if the sensor's range is smaller.
-- set the Low Fault Threshold registers (05h, 06h) too: they power up at 0000h, which never trips.
-  05F4h is 10 Ω, below a PT100 at −200 °C (18.5 Ω). Use more if the sensor's range is smaller.
+  FFFFh, full scale itself. E830h is 390 Ω, about 850 °C. Set it just above the sensor's own
+  range: on a humid board an open RTD+ can stop short of 390 Ω.
+- set the Low Fault Threshold registers (05h, 06h) too: they power up at 0000h, which trips only
+  at code 0, so leakage can hide it. 05F4h is 10 Ω, below a PT100 at −200 °C (18.5 Ω). Set it just
+  under the sensor's own range: with both RTD wires open the reading can stop just above 10 Ω.
 - keep VBIAS on all the time, and ignore readings for the first 3 s. If VBIAS
   is switched on only for each reading, the 10M has no time to act.
 - test the fault bit (bit 0 of the RTD LSB register, 02h) on every reading, and
@@ -115,7 +117,10 @@ input leakage of either sign, the data sheet's limit at 100 °C. Firmware must:
   bits stay set until firmware writes 1 to bit 1 (Fault Status Clear) of the
   configuration register.
 - run a fault-detection cycle about once a second, and test D5: only it finds a broken FORCE wire. It
-  does not find a broken RTD wire, because the current path is whole then.
+  does not find a broken RTD wire, because the current path is whole then. **The cycle ends auto
+  conversion.** Set it again, with the 3-wire and filter bits, wait 5 time constants plus 1 ms and one
+  conversion (66 ms at 50 Hz), and use only readings after that. Otherwise the last value stays, with
+  no fault.
 - read back the Configuration register (00h) and the four threshold registers (03h to 06h) about once a
   second, and set the converter up again if one differs. If only the 3.3 V rail dips under about 2.3 V,
   a converter loses its setup while the Nano runs on: VBIAS is off and no threshold trips.
