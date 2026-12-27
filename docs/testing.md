@@ -5,9 +5,9 @@ description: "First power-up and first checks for the RTD slice."
 
 # Testing
 
-The board is not built, so nothing has been measured. Values marked "calculated" are mine. `firmware/` is
-empty: steps 3 and 6 to 11 need a small **test sketch**, which does not exist yet. Once a second and for
-each channel it prints register 00h, the resistance and the fault byte, register 07h. The details are in
+The board is not built, so nothing has been measured. Values marked "calculated" are mine. Steps 3 and 6 to
+11 use the **test sketch** in `firmware/`. Once a second and for each channel it prints register 00h, the
+resistance and the fault byte, register 07h. How to load it, and its lines, are in
 [Test sketch](#test-sketch).
 
 - **You need:** a bench supply with a current limit, a multimeter, an oscilloscope, a 100 Ω resistor (0.1 %
@@ -35,7 +35,8 @@ each channel it prints register 00h, the resistance and the fault byte, register
      well above 100 Ω. Near 0 is a short: find it before any power.
    - U1 pin 1 to +5V: below 1 Ω. If not: solder it again. A probe can hide an open joint.
 3. Plug the Nano, still off the board, into USB, load the test sketch and open the monitor. It prints four
-   lines a second. If not: do not fit this Nano. Either way close the monitor and unplug USB.
+   lines a second. What stands in them means nothing yet, as nothing is connected. If no lines come: do not
+   fit this Nano. Either way close the monitor and unplug USB.
 
 ## First power
 
@@ -60,14 +61,17 @@ each channel it prints register 00h, the resistance and the fault byte, register
 
 ## Functions
 
-6. The stop released, nothing on J2 to J9. Switch on. All four channels show `C0` for register 00h: that
-   converter answers and has kept its setup. The resistances mean nothing yet.
-   - `00` or `FF` on all four: check U2, U7 and +3.3V. On one: check that converter: U3, U5, U4 and U6 for
-     channels 1 to 4, in this order.
+6. The stop released, nothing on J2 to J9. Switch on. D1 is blue for a second, then green. All four channels
+   show `00h:C0`: that converter answers and has kept its setup. The resistances mean nothing yet.
+   - `00h:00` or `00h:FF`, with `converter silent or reset`, on all four: check U2, U7 and +3.3V. On one:
+     check that converter: U3, U5, U4 and U6 for channels 1 to 4, in this order. If it comes once and then
+     `C0` again, that converter lost its supply for a moment: check U8 and +3.3V.
+   - Channels that change between a resistance and `converter silent or reset`: a chip select is bridged or
+     stuck LOW, and two converters answer at once. Check U2 and the pins of U3 to U6.
 7. A known resistance. Switch off. On channel 1, the lowest two terminals: the 100 Ω from FORCE+ to FORCE−,
    a wire from FORCE+ to RTD+, and one from FORCE− to RTD−. The order from the top is FORCE−, RTD−, RTD+,
    FORCE+. Switch on, and wait 3 s: 98.5 to 101.5 Ω with a 1 % resistor (calculated), 99.4 to 100.6 Ω with a
-   0.1 % one, and fault `00`. No other channel shows that. If another one does: do not use the board, and
+   0.1 % one, and `fault:00`. No other channel shows that. If another one does: do not use the board, and
    open an issue. If the value is wrong: check the wires, then Rref and jumper 2 of that channel.
 8. A broken wire, still on channel 1. Pull the wire out of RTD+: within 3 s the resistance climbs to full
    scale and the fault byte is `80` or more. Put it back, then pull the one out of RTD−: the resistance
@@ -79,8 +83,8 @@ each channel it prints register 00h, the resistance and the fault byte, register
 ## E-stop
 
 9. The Nano's D2 pin (left row, fifth from the top) to GND reads above 4 V with the stop released, and below
-   0.5 V with it pressed. The lines go on. The board has no outputs, so a stop only shows. If D2 does not
-   follow: check U9 and R1.
+   0.5 V with it pressed. The lines go on. The board has no outputs, so a stop only shows: D1 is red while
+   the stop is pressed and green when it is released. If D2 does not follow: check U9 and R1.
 
 ## At its limits
 
@@ -93,21 +97,32 @@ each channel it prints register 00h, the resistance and the fault byte, register
     on it still reads within 0.3 Ω of step 7. If not: write it down, and check Rref1 and the resistor's own
     drift. Then switch off and take the resistor off.
 
-**A board that passes this page is still not ready for a real measurement: it has no firmware.** That
-firmware must also find a broken FORCE wire, as the [README](../README.md#broken-sensor-wires) says: this
-page does not test it. A 2-wire or 3-wire sensor needs other jumpers first. Also not tested: D1, INT, SYNC
-and the bus.
+**A board that passes this page is still not ready for a real measurement: the test sketch is all the
+firmware there is.** The product's must also find a broken FORCE wire, as the
+[README](../README.md#broken-sensor-wires) says: this page does not test it. A 2-wire or 3-wire sensor needs
+other jumpers first. Also not tested: DRDY1 to DRDY4, INT, SYNC and the bus.
 
 ## Test sketch
 
-- SPI at 1 MHz, mode 1, chip selects D10, D9, D8 and D7 for channels 1 to 4. A write adds 80h to the
-  register's address. D2 to D5 stay inputs with no pull-up.
-- At the start, on each channel, first 00h into 00h, so that the filter may be changed. Then E8h, 30h, 05h
-  and F4h into registers 03h to 06h, then C2h into 00h: bias on, automatic conversion, 60 Hz filter, 2-wire
-  or 4-wire, faults cleared. For 50 Hz mains it is C3h, and step 6 then shows `C1`.
-- Once a second, on each channel: read 00h, 01h, 02h and 07h and print them. The resistance is 430 Ω × (the
-  16 bits of 01h and 02h, shifted right by one) / 32768. Then write C2h (or C3h) into 00h again to clear the
-  faults.
+It is in `firmware/`. Load it with the Nano on the desk, from the repo's root: `pio run -d firmware -t upload`,
+then `pio device monitor -d firmware`, 115200 baud. It takes no commands. Once a second it prints four lines
+such as
+
+```text
+CH1 00h:C0 R:99.99 ohm fault:00
+CH2 00h:00 converter silent or reset
+```
+
+- On the desk the inputs are open, so any values are right there: only the lines have to come. Opening the
+  monitor usually resets the Nano.
+- D1 is blue for a second after a reset, then red while the stop is pressed or its lead is off, else green.
+- `R` is one reading, not averaged: 430 Ω × (the 16 bits of registers 01h and 02h, shifted right by one)
+  / 32768. So exactly 100 Ω gives 99.99 or 100.01, one step is 0.013 Ω, and full scale is 429.99.
+- `fault` is register 07h. The sketch clears it after each line, so it shows the faults of the last second.
+- `converter silent or reset` comes when 00h is not `C0`, or the fault thresholds are gone. Then there is no
+  resistance, and the sketch sets that converter up again.
+- For 50 Hz mains, take the `;` away from `build_flags` in `firmware/platformio.ini`. Step 6 then shows `C1`.
+- It switches nothing, and keeps D2, D3 and D4 as inputs with no pull-up. It has not run on a board.
 
 ## Results
 
