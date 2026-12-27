@@ -15,8 +15,8 @@ each channel it prints register 00h, the resistance and the fault byte, register
   [e-stop chain](https://github.com/feastorg/Loaf_x004/blob/main/docs/controller-wiring/index.md#e-stop).
   The chain's 5 V comes from a Pi, a USB charger or the second bench supply, minus to the Loaf's GND. For
   step 10: a 4-wire PT100, its element insulated from the sheath.
-- **Nothing here gets hot or moves:** the board has no outputs. What you can destroy is the board, with a
-  reversed supply.
+- **Nothing on the board gets hot or moves:** the board has no outputs. What you can destroy is the board,
+  with a reversed supply.
 - **"Switch on"** means: the Loaf's 12 V, then USB. **"Switch off"** means: USB out, the 12 V off, then wait
   until the Nano's 5V pin reads below 1 V.
 - **If something smokes or gets hot: the 12 V first, at the supply's output switch, then USB.**
@@ -87,7 +87,8 @@ each channel it prints register 00h, the resistance and the fault byte, register
 10. Switch off. The PT100 on channel 1: the two wires of one end on FORCE+ and RTD+, the two of the other
     end on FORCE− and RTD−. Your meter finds the pairs: a few ohm at most within a pair, about 110 Ω between
     them. Switch on. Stirred ice water: 99.4 to 100.6 Ω. Boiling water at sea level: 137.7 to 139.3 Ω
-    (calculated, for a class B sensor). If not: check the pairs, then try the 100 Ω again.
+    (calculated, for a class B sensor). If not: check the pairs, then try the 100 Ω again. Boiling water
+    scalds. Keep it below and away from the board, and let the sensor's cable hang lower than the terminals.
 11. Switch off, put the 100 Ω back on channel 1 as in step 7, and close the case. After 30 minutes switched
     on it still reads within 0.3 Ω of step 7. If not: write it down, and check Rref1 and the resistor's own
     drift. Then switch off and take the resistor off.
