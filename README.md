@@ -161,7 +161,10 @@ most), so it stays off while only USB feeds the Slice. USB still puts about 4 V 
 unpowered Loaf: do not plug USB into a Slice there. Unplug it before you switch the Loaf off: other
 Slices may lack this protection.
 
-Firmware: none yet (`firmware/` is empty).
+Firmware: only a bench test sketch, a PlatformIO project in `firmware/`. Once a
+second it prints the resistance and the fault byte of each channel, for the steps of
+[docs/testing.md](docs/testing.md). It computes no temperature, does not average, and
+does not look for a broken FORCE wire. It has not run on hardware.
 
 **D2 is the stack's e-stop.** Never make it an output and never switch its pull-up on: U9 keeps
 such a sketch from holding the other Slices at run, but this Slice would no longer see a stop.
