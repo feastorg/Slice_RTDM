@@ -102,9 +102,9 @@ and the bus.
 
 - SPI at 1 MHz, mode 1, chip selects D10, D9, D8 and D7 for channels 1 to 4. A write adds 80h to the
   register's address. D2 to D5 stay inputs with no pull-up.
-- At the start, on each channel: E8h, 30h, 05h and F4h into registers 03h to 06h, then C2h into 00h: bias
-  on, automatic conversion, 60 Hz filter, 2-wire or 4-wire, faults cleared. For 50 Hz mains it is C3h, and
-  step 6 then shows `C1`.
+- At the start, on each channel, first 00h into 00h, so that the filter may be changed. Then E8h, 30h, 05h
+  and F4h into registers 03h to 06h, then C2h into 00h: bias on, automatic conversion, 60 Hz filter, 2-wire
+  or 4-wire, faults cleared. For 50 Hz mains it is C3h, and step 6 then shows `C1`.
 - Once a second, on each channel: read 00h, 01h, 02h and 07h and print them. The resistance is 430 Ω × (the
   16 bits of 01h and 02h, shifted right by one) / 32768. Then write C2h (or C3h) into 00h again to clear the
   faults.
